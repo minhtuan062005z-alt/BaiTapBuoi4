@@ -1,0 +1,19 @@
+﻿@model BTBuoi4.Models.Todo
+
+<h2>THÊM CÔNG VIỆC</h2>
+
+<form method="post">
+
+    <p>
+        Tên công việc:
+        <input asp-for="TaskName" />
+    </p>
+
+    <p>
+        Hoàn thành:
+        <input asp-for="IsDone" type="checkbox" />
+    </p>
+
+    <button type="submit">Lưu</button>
+
+</form>

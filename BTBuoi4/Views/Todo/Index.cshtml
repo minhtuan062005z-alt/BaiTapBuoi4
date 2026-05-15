@@ -1,0 +1,75 @@
+﻿@model List<BTBuoi4.Models.Todo>
+
+<h1>DANH SÁCH CÔNG VIỆC</h1>
+
+<p>
+    <a asp-action="Create">
+        Tạo mới công việc
+    </a>
+</p>
+
+<table style="width:100%; border-collapse:collapse;">
+
+    <tr>
+
+        <th style="border-bottom:1px solid gray; padding:10px;">
+            Mã công việc
+        </th>
+
+        <th style="border-bottom:1px solid gray; padding:10px;">
+            Tên công việc
+        </th>
+
+        <th style="border-bottom:1px solid gray; padding:10px;">
+            Trạng thái hoàn thành
+        </th>
+
+        <th style="border-bottom:1px solid gray; padding:10px;">
+        </th>
+
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td style="padding:10px; text-align:center;">
+                @item.Id
+            </td>
+
+            <td style="padding:10px;">
+                @item.TaskName
+            </td>
+
+            <td style="padding:10px; text-align:center;">
+                <input type="checkbox"
+                       checked="@item.IsDone" />
+            </td>
+
+            <td style="padding:10px; text-align:center;">
+
+                <a asp-action="Edit"
+                   asp-route-id="@item.Id">
+                    Sửa
+                </a>
+
+                |
+
+                <a asp-action="Details"
+                   asp-route-id="@item.Id">
+                    Chi tiết
+                </a>
+
+                |
+
+                <a asp-action="Delete"
+                   asp-route-id="@item.Id">
+                    Xóa
+                </a>
+
+            </td>
+
+        </tr>
+    }
+
+</table>
